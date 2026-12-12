@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project</title>
+  <meta name="description" content="A project by Rawad Osabi: the problem, the approach, and screenshots.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- One page for every project. Which project it shows comes from the address: project.html?p=<slug from js/data.js> -->
+<body class="pp-body">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav scrolled">
+    <a href="index.html" class="nav-brand" data-bind="name"></a>
+    <nav aria-label="Pages">
+      <ul class="pp-navlinks">
+        <li><a href="index.html#work">All work</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" data-href="cv" href="#" target="_blank" rel="noopener">CV</a>
+  </header>
+
+  <main id="main" class="pp">
+    <section class="wrap pp-hero">
+      <a class="pp-back" href="index.html#work">Back to all projects</a>
+      <ul class="pp-chips" id="pp-chips"></ul>
+      <h1 class="pp-title" id="pp-title"></h1>
+      <p class="pp-sum" id="pp-sum"></p>
+      <div class="pp-actions" id="pp-actions"></div>
+    </section>
+
+    <figure class="wrap pp-cover" id="pp-cover"></figure>
+
+    <section class="wrap pp-story" id="pp-story" aria-label="About this project"></section>
+
+    <section class="wrap pp-gallery-wrap" id="pp-gallery-wrap" hidden>
+      <h2 class="big-title">Inside the project</h2>
+      <p class="pp-hint">Click any screen to see it full size.</p>
+      <div class="pp-gallery" id="pp-gallery"></div>
+    </section>
+
+    <a class="pp-next" id="pp-next" href="index.html#work">
+      <span class="pp-next-label">Next project</span>
+      <span class="pp-next-title" id="pp-next-title"></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>&copy; <span id="year"></span> <span data-bind="name"></span></p>
+      <p class="muted">Hand-built with HTML, CSS and JavaScript</p>
+      <a href="index.html">Home</a>
+    </div>
+  </footer>
+
+  <dialog class="pp-lightbox" id="pp-lightbox" aria-label="Screenshot viewer">
+    <button class="pp-lb-close" type="button" aria-label="Close">Close</button>
+    <div class="pp-lb-stage" id="pp-lb-stage"></div>
+    <div class="pp-lb-bar">
+      <button class="pp-lb-nav" type="button" data-step="-1">Previous</button>
+      <p id="pp-lb-cap"></p>
+      <button class="pp-lb-nav" type="button" data-step="1">Next</button>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/covers.js"></script>
+  <script src="js/project.js"></script>
+</body>
+</html>

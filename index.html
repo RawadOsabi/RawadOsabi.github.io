@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <meta name="description" content="Computer Science student on the Artificial Intelligence track: projects, skills and contact.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Hide the loading screen before it paints if it already played in this visit -->
+  <script>
+    // Skip the loading screen when returning within a visit. On a fresh visit, start at the top:
+    // drop any #section from the address and stop the browser restoring an old scroll position.
+    try {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (sessionStorage.getItem("loaderSeen") === "1") document.documentElement.classList.add("skip-loader");
+      else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+  </script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Preloader: counts to 100 while fonts load -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <canvas class="loader-sky" id="loader-sky"></canvas>
+    <p class="loader-word" id="loader-word"></p>
+    <span class="loader-count"><span id="count">000</span><sup>%</sup></span>
+    <span class="loader-bar" id="loader-bar"></span>
+  </div>
+
+  <header class="nav">
+    <a href="#top" class="nav-brand" data-bind="name"></a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li data-needs="certificates"><a href="#certificates">Certificates</a></li>
+        <li><a href="#ask">Ask</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" data-href="cv" href="#" target="_blank" rel="noopener">CV</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li data-needs="certificates"><a href="#certificates">Certificates</a></li>
+      <li><a href="#ask">Ask</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a data-href="cv" href="#" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <!-- Hero: the name is drawn on a canvas that ripples under the cursor and melts into the page -->
+    <section id="top" class="hero">
+      <h1 class="visually-hidden" data-bind="name"></h1>
+      <canvas id="melt" class="melt" aria-hidden="true"></canvas>
+      <div class="hero-meta">
+        <p class="hero-title" data-bind="title"></p>
+        <p class="hero-tagline" data-bind="tagline"></p>
+        <div class="hero-side">
+          <p><span class="dot" aria-hidden="true"></span><span data-bind="available"></span></p>
+          <p class="muted"><span data-bind="university"></span>, <span data-bind="location"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section work">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="big-title">Latest work</h2>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        </div>
+        <ul class="projects" id="projects"></ul>
+      </div>
+    </section>
+
+    <div class="band" aria-label="Tools I work with">
+      <ul class="band-track" id="marquee"></ul>
+    </div>
+
+    <!-- Light section: the page turns cream while it is on screen -->
+    <section id="about" class="section about" data-tone="light">
+      <div class="wrap">
+        <h2 class="label">About</h2>
+        <p class="statement" id="statement"></p>
+        <div class="about-grid">
+          <div class="portrait">
+            <img id="photo" src="images/profile.jpg" alt="" width="480" height="600" hidden>
+            <span class="initials" id="initials" aria-hidden="true"></span>
+          </div>
+          <div>
+            <div id="about-text" class="about-text"></div>
+            <dl class="numbers" id="numbers"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills" data-tone="light">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="big-title">Skills</h2>
+          <p class="head-note">Hover a tool to see how much I use it.</p>
+        </div>
+        <div class="skill-groups" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <section id="certificates" class="section certs" hidden>
+      <div class="wrap">
+        <h2 class="big-title">Certificates</h2>
+        <p class="cert-count" id="cert-count"></p>
+        <ul class="cert-grid" id="cert-grid"></ul>
+        <button class="cert-more" id="cert-more" type="button" aria-expanded="false" aria-controls="cert-grid" hidden></button>
+      </div>
+    </section>
+
+    <section id="ask" class="section ask">
+      <div class="red-block">
+        <div class="wrap ask-grid">
+          <div>
+            <h2 class="big-title">Ask me anything</h2>
+            <p class="ask-note">Type a question. It is turned into a TF-IDF vector and compared with everything on this page by cosine similarity, right in your browser.</p>
+          </div>
+          <div class="terminal">
+            <form id="ask-form" class="ask-form">
+              <label for="ask-input" class="visually-hidden">Your question</label>
+              <span class="prompt" aria-hidden="true">&gt;</span>
+              <input id="ask-input" type="text" autocomplete="off" placeholder="What AI projects have you built?">
+              <button type="submit">Ask</button>
+            </form>
+            <div class="suggestions" id="suggestions"></div>
+            <div class="answer" id="answer" aria-live="polite"><p class="a-empty">Pick a question or type your own.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap contact-grid">
+        <div>
+        <p class="label">Contact</p>
+        <h2 class="contact-title">Have an AI role or a project in mind? <a data-href="mailto" href="#">Let's talk.</a></h2>
+        <ul class="contact-links">
+          <li><a data-href="mailto" href="#">Email</a></li>
+          <li><a data-href="tel" href="#">Call</a></li>
+          <li><a data-href="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a data-href="github" href="#">GitHub</a></li>
+          <li><a data-href="linkedin" href="#">LinkedIn</a></li>
+          <li><a data-href="cv" href="#" target="_blank" rel="noopener">CV (PDF)</a></li>
+          <li><a data-href="cvArabic" href="#" target="_blank" rel="noopener">CV in Arabic (PDF)</a></li>
+        </ul>
+        </div>
+        <figure class="globe-wrap">
+          <canvas id="globe" class="globe" aria-hidden="true"></canvas>
+          <figcaption>A 3D network of 240 nodes. Drag to spin it.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>&copy; <span id="year"></span> <span data-bind="name"></span></p>
+      <p class="muted">Hand-built with HTML, CSS and JavaScript</p>
+      <a href="#top">Back to top</a>
+    </div>
+    <p class="footer-word" data-bind="name" aria-hidden="true"></p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/covers.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
