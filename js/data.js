@@ -75,7 +75,7 @@ const PORTFOLIO = {
       approach: "PHP and MySQL back end with four related tables (users, services, staff, appointments) and full create, read, update and delete. Prepared statements against SQL injection, hashed passwords and sessions for the staff login, and an admin-only dashboard. Vanilla JavaScript handles form validation, service selection, filtering appointments by staff and status updates, in a responsive custom-CSS design across 7 pages.",
       result: "A working, database-driven app that runs on desktop, tablet and phone, with no CSS or JavaScript frameworks.",
       stack: ["PHP", "MySQL", "JavaScript", "HTML & CSS"],
-      code: "",            // TODO: GitHub link once uploaded (leave config.php and data/accounts.txt out)
+      code: "https://github.com/RawadOsabi/careconnect",
       demo: "",            // PHP + MySQL can't run on GitHub Pages; add a link here if you host it elsewhere
       gallery: [
         { src: "images/projects/clinic-home.jpg", caption: "Home: featured services and the reasons to book online." },
