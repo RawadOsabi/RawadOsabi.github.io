@@ -87,7 +87,7 @@ const PORTFOLIO = {
       result: "A working, database-driven app that runs on desktop, tablet and phone, with no CSS or JavaScript frameworks.",
       stack: ["PHP", "MySQL", "JavaScript", "HTML & CSS"],
       code: "https://github.com/RawadOsabi/careconnect",
-      demo: "",            // PHP + MySQL can't run on GitHub Pages; add a link here if you host it elsewhere
+      demo: "careconnect/", // browser version: same pages and data, bookings saved in the visitor's browser
       gallery: [
         { src: "images/projects/clinic-home.jpg", caption: "Home: featured services and the reasons to book online." },
         { src: "images/projects/clinic-services.jpg", caption: "Services and specialists, loaded from the database." },

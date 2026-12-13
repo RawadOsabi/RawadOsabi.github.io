@@ -1,0 +1,11 @@
+/* Demo-only notice bar; everything else comes from the project's own styles.css. */
+.demo-bar {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; justify-content: space-between;
+    padding: .55rem 1.25rem; background: #fff7e0; color: #5b4300; border-bottom: 1px solid #f0dca0;
+    font: 500 .9rem/1.4 'Inter', system-ui, sans-serif;
+}
+.demo-bar code { background: #fff; border: 1px solid #f0dca0; border-radius: 4px; padding: 0 .3rem; font-size: .85rem; }
+.demo-bar-actions { display: flex; gap: 1rem; align-items: center; }
+.demo-bar-actions button { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.demo-bar-actions a { color: inherit; }
+.demo-bar button:focus-visible, .demo-bar a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
