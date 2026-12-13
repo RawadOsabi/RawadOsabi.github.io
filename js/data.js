@@ -48,20 +48,27 @@ const PORTFOLIO = {
   projects: [
     {
       slug: "water-agent",
-      title: "Water network leak & theft detective",
+      title: "Water leak & theft detective",
       color: "#1FA3D6",      // this project's colour on the site
       year: "2026",
       tags: ["ai"],
-      cover: "water",
-      status: "In progress",
-      summary: "An intelligent agent that finds leaks and illegal tapping in a city water network, even when an attacker feeds it fake sensor readings. AI course project, linked to Saudi Vision 2030's National Water Strategy.",
-      problem: "Cities lose large amounts of water to leaks and illegal connections, and smart sensors can fail, be noisy, or be spoofed in a cyberattack, so the system can't simply trust what it reads.",
-      approach: "A Bayesian network estimates the most likely leak location from pressure sensors, and flags readings that look spoofed. Minimax models the attacker against the defender. A* sends repair crews along the shortest routes, and a constraint solver (CSP) schedules them.",
-      result: "",          // TODO: in progress; add what the agent achieved once it's built
-      stack: ["Python", "Bayesian networks", "Minimax", "A* search", "CSP"],
-      code: "",            // TODO: GitHub link
-      demo: "",
-      gallery: [],         // TODO: add screenshots of the simulation when you have them
+      image: "images/projects/water-ranking.jpg",
+      status: "Working simulator",
+      summary: "An AI agent that watches 20 districts of Jeddah's water network and tells a leaking pipe from stolen water, using only the meters. A 3D simulator you can play with, plus a narrated demo film. AI course project with Osama and Suhaib, linked to Saudi Vision 2030's National Water Strategy.",
+      problem: "Jeddah loses around 40% of its water in the pipe network. A burst pipe and an illegal connection both make the same gap between water sent and water billed, so a simple threshold sees that something is wrong but not what. Thieves also tamper with meters, and sensors are noisy.",
+      approach: "Forward-chaining rules turn each district's inflow, pressure, night flow and customer meters into facts. A Bayesian network then reasons over those facts, with tampering as a hidden cause and weekends as an explanation for low use, to give the probability of normal use, a leak or theft. The agent only names theft when it is at least 60% sure, explains every verdict in plain words, and ranks the 20 districts so crews go to the worst first. A mass-balance simulator that is independent of the network generates the test cases, and a 3D city in Three.js shows it all live.",
+      result: "Tested on 500 cases with 5 seeds, it meets every target from our proposal: 93.8% correct labels (target 85%), 80.7% of thefts found (80%), 1.1% false theft accusations (under 10%), and the true district in the top 3 for 99.7% of cases. A fixed in-vs-out threshold scores 73.0% and names no thefts. Accuracy holds at 86.5% with three times the sensor noise.",
+      stack: ["JavaScript", "Bayesian networks", "Rule-based reasoning", "Three.js", "Vite", "Simulation & evaluation"],
+      code: "https://github.com/RawadOsabi/water-leak-theft-detective",
+      demo: "water-agent/",
+      video: { src: "videos/water-agent-demo.mp4", poster: "videos/water-agent-poster.jpg", caption: "Narrated demo, 1:50: the problem, how the agent reasons, five live scenarios and the results." },
+      gallery: [
+        { src: "images/projects/water-leak.jpg", caption: "Burst pipe in Al-Balad: the agent's verdict, its reasons and how sure it is." },
+        { src: "images/projects/water-tamper.jpg", caption: "Tampered meters in Al-Salamah, with the Bayesian network that infers the hidden tampering." },
+        { src: "images/projects/water-ranking.jpg", caption: "Three incidents at once: every district ranked, the true three at the top." },
+        { src: "images/projects/water-weekend.jpg", caption: "A quiet weekend: meters read low, and nobody is accused." },
+        { src: "images/projects/water-eval.jpg", caption: "The evaluation page: every target from the proposal, against three baselines." },
+      ],
     },
     {
       slug: "careconnect",

@@ -403,3 +403,9 @@ a.cert-pic:hover img { transform: scale(1.04); }
 .cert[hidden] { display: none; }
 .hero-title { grid-column: 1 / -1; font-family: var(--display); text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 5.5rem); line-height: .95; letter-spacing: .01em; color: var(--fg); margin-bottom: .4rem; }
 .melt { flex: 1 1 0; height: 0; min-height: 50vh; } /* fill the space left in the hero; never size from the canvas pixels */
+
+/* Project demo video */
+.pp-video { padding-bottom: 5rem; }
+.pp-video h2 { margin: 0 0 1.4rem; }
+.pp-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 14px; background: #000; }
+.pp-video p { margin-top: .7rem; color: var(--muted); font-size: .95rem; }

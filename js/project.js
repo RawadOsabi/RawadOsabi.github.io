@@ -48,6 +48,17 @@
     <div class="pp-blocks">${blocks.map(([h, v]) => `<article class="pp-block"><h2>${h}</h2><p>${esc(v)}</p></article>`).join("")}</div>
     <div class="pp-built"><h2>Built with</h2><ul>${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
 
+  /* ---------- Demo video ---------- */
+  if (p.video) {
+    const v = document.createElement("section");
+    v.className = "wrap pp-video";
+    v.setAttribute("aria-label", "Demo video");
+    v.innerHTML = `<h2 class="big-title">Watch the demo</h2>
+      <video controls preload="metadata" playsinline poster="${esc(p.video.poster || "")}" src="${esc(p.video.src)}"></video>
+      <p>${esc(p.video.caption || "")}</p>`;
+    $("#pp-gallery-wrap").before(v);
+  }
+
   /* ---------- Gallery and full-size viewer ---------- */
   const shots = p.gallery || [];
   if (shots.length) {
