@@ -61,7 +61,11 @@ const PORTFOLIO = {
       stack: ["JavaScript", "Bayesian networks", "Rule-based reasoning", "Three.js", "Vite", "Simulation & evaluation"],
       code: "https://github.com/RawadOsabi/water-leak-theft-detective",
       demo: "water-agent/",
-      video: { src: "videos/water-agent-demo.mp4", poster: "videos/water-agent-poster.jpg", caption: "Narrated demo, 1:50: the problem, how the agent reasons, five live scenarios and the results." },
+      video: { src: "videos/water-agent-demo.mp4", poster: "videos/water-agent-poster.jpg", caption: "Narrated demo, 1:50: the problem, how the agent reasons, five live scenarios and the results.",
+        versions: [
+          { label: "English", lang: "en", src: "videos/water-agent-demo.mp4", poster: "videos/water-agent-poster.jpg", caption: "Narrated demo, 1:50: the problem, how the agent reasons, five live scenarios and the results." },
+          { label: "العربية", lang: "ar", src: "videos/water-agent-demo-ar.mp4", poster: "videos/water-agent-poster-ar.jpg", caption: "عرض مسرود، 1:50: المشكلة، وكيف يفكر الوكيل، وخمسة سيناريوهات حية، والنتائج." },
+        ] },
       gallery: [
         { src: "images/projects/water-leak.jpg", caption: "Burst pipe in Al-Balad: the agent's verdict, its reasons and how sure it is." },
         { src: "images/projects/water-tamper.jpg", caption: "Tampered meters in Al-Salamah, with the Bayesian network that infers the hidden tampering." },

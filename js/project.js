@@ -53,9 +53,21 @@
     const v = document.createElement("section");
     v.className = "wrap pp-video";
     v.setAttribute("aria-label", "Demo video");
-    v.innerHTML = `<h2 class="big-title">Watch the demo</h2>
-      <video controls preload="metadata" playsinline poster="${esc(p.video.poster || "")}" src="${esc(p.video.src)}"></video>
-      <p>${esc(p.video.caption || "")}</p>`;
+    const versions = p.video.versions || [p.video];
+    const langs = versions.length > 1
+      ? `<div class="pp-video-langs" role="group" aria-label="Video language">${versions.map((x, i) =>
+          `<button type="button" lang="${esc(x.lang || "")}" aria-pressed="${i === 0}" data-i="${i}">${esc(x.label)}</button>`).join("")}</div>`
+      : "";
+    v.innerHTML = `<h2 class="big-title">Watch the demo</h2>${langs}
+      <video controls preload="metadata" playsinline poster="${esc(versions[0].poster || "")}" src="${esc(versions[0].src)}"></video>
+      <p>${esc(versions[0].caption || "")}</p>`;
+    const player = v.querySelector("video"), cap = v.querySelector("p");
+    v.querySelectorAll(".pp-video-langs button").forEach((b) => b.addEventListener("click", () => {
+      const x = versions[+b.dataset.i];
+      v.querySelectorAll(".pp-video-langs button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      player.pause(); player.poster = x.poster || ""; player.src = x.src;
+      cap.textContent = x.caption || ""; cap.lang = x.lang || ""; cap.dir = x.lang === "ar" ? "rtl" : "ltr";
+    }));
     $("#pp-gallery-wrap").before(v);
   }
 
