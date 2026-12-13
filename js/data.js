@@ -93,10 +93,10 @@ const PORTFOLIO = {
       year: "2026",
       tags: ["product", "web"],
       image: "images/projects/market-home.jpg",
-      summary: "A Saudi second-hand marketplace built to beat Haraj on trust: ID-verified sellers, payments held until the item arrives, courier delivery, and an admin console. Built solo, end to end.",
+      summary: "A Saudi second-hand marketplace built to beat Haraj on trust: ID-verified sellers, payments held until the item arrives, courier delivery, and an admin console. Team project: I shaped the idea, business model and trust features, and a teammate wrote the code.",
       problem: "Classifieds apps like Haraj still depend on cash meetups with strangers, scams are a common complaint, and search and design feel dated.",
       approach: "Sellers pass a National ID / Iqama or CR check before they can list. Buyers pay with mada or STC Pay and the money is held until they confirm delivery, with doorstep courier delivery across Riyadh, Jeddah, Dammam, Makkah and Madinah. In-app chat hides phone numbers, new listings get a suggested price range, and an admin console handles the ID verification queue, reported listings, disputes, bans and an audit log. A demo role switcher shows each role: guest, buyer, verified and unverified seller, dealer and admin.",
-      result: "A complete, live product I designed and built alone, from the business model and user experience to the admin tools and deployment on Vercel.",
+      result: "A complete, live product on Vercel. I developed the idea, the business model and the trust features, and worked alongside my teammate, who wrote the code, through the build.",
       stack: ["Role-based access", "Escrow payments", "Admin console", "Business Model Canvas", "Vercel"],
       code: "",            // TODO: GitHub link
       demo: "https://souq-plus-sigma.vercel.app/",
