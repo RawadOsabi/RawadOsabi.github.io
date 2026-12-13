@@ -38,7 +38,7 @@ const PORTFOLIO = {
     { area: "AI & machine learning", items: [["Python", 4], ["Machine learning", 3], ["Bayesian networks", 3], ["Search (A*, minimax)", 3], ["scikit-learn", 3], ["Model evaluation", 3]] },
     { area: "Data", items: [["pandas", 3], ["NumPy", 3], ["Data cleaning", 4], ["Visualization", 3], ["SQL", 3]] },
     { area: "Software", items: [["Java", 3], ["JavaScript", 3], ["HTML & CSS", 4], ["PHP", 3], ["MySQL", 3]] },
-    { area: "Tools & product", items: [["Git & GitHub", 3], ["VS Code", 4], ["Jupyter / Colab", 3], ["Problem solving", 5]] },
+    { area: "Tools & product", items: [["Requirements (SRS)", 3], ["UI/UX design", 3], ["Git & GitHub", 3], ["VS Code", 4], ["Jupyter / Colab", 3], ["Problem solving", 5]] },
   ],
 
   // The FIRST project is the featured (large) card. Each project also gets its own page: project.html?p=<slug>
@@ -93,11 +93,11 @@ const PORTFOLIO = {
       year: "2026",
       tags: ["product", "web"],
       image: "images/projects/market-home.jpg",
-      summary: "A Saudi second-hand marketplace built to beat Haraj on trust: ID-verified sellers, payments held until the item arrives, courier delivery, and an admin console. Team project: I shaped the idea, business model and trust features, and a teammate wrote the code.",
+      summary: "A Saudi second-hand marketplace built to beat Haraj on trust: ID-verified sellers, payments held until the item arrives, courier delivery, and an admin console. Team project: I was the software engineer for requirements and design, and a teammate wrote the code.",
       problem: "Classifieds apps like Haraj still depend on cash meetups with strangers, scams are a common complaint, and search and design feel dated.",
       approach: "Sellers pass a National ID / Iqama or CR check before they can list. Buyers pay with mada or STC Pay and the money is held until they confirm delivery, with doorstep courier delivery across Riyadh, Jeddah, Dammam, Makkah and Madinah. In-app chat hides phone numbers, new listings get a suggested price range, and an admin console handles the ID verification queue, reported listings, disputes, bans and an audit log. A demo role switcher shows each role: guest, buyer, verified and unverified seller, dealer and admin.",
-      result: "A complete, live product on Vercel. I developed the idea, the business model and the trust features, and worked alongside my teammate, who wrote the code, through the build.",
-      stack: ["Role-based access", "Escrow payments", "Admin console", "Business Model Canvas", "Vercel"],
+      result: "A complete, live product on Vercel. My part: I wrote the Software Requirements Specification (SRS), designed the UI/UX and user flows, defined the business model and the trust features, and worked alongside my teammate, who wrote the code, through the build.",
+      stack: ["Requirements (SRS)", "UI/UX design", "Business Model Canvas", "Role-based access", "Escrow payments", "React", "Vercel"],
       code: "",            // TODO: GitHub link
       demo: "https://souq-plus-sigma.vercel.app/",
       gallery: [
