@@ -53,7 +53,7 @@ const PORTFOLIO = {
       year: "2026",
       tags: ["ai"],
       image: "images/projects/water-ranking.jpg",
-      status: "Working simulator",
+      status: "Completed",
       summary: "An AI agent that watches 20 districts of Jeddah's water network and tells a leaking pipe from stolen water, using only the meters. A 3D simulator you can play with, plus a narrated demo film. AI course project with Osama and Suhaib, linked to Saudi Vision 2030's National Water Strategy.",
       problem: "Jeddah loses around 40% of its water in the pipe network. A burst pipe and an illegal connection both make the same gap between water sent and water billed, so a simple threshold sees that something is wrong but not what. Thieves also tamper with meters, and sensors are noisy.",
       approach: "Forward-chaining rules turn each district's inflow, pressure, night flow and customer meters into facts. A Bayesian network then reasons over those facts, with tampering as a hidden cause and weekends as an explanation for low use, to give the probability of normal use, a leak or theft. The agent only names theft when it is at least 60% sure, explains every verdict in plain words, and ranks the 20 districts so crews go to the worst first. A mass-balance simulator that is independent of the network generates the test cases, and a 3D city in Three.js shows it all live.",
